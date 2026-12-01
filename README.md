@@ -1,1 +1,1 @@
-# TryHackMe-Writeups
+# SOC_Journey-Writeups

@@ -23,3 +23,25 @@
 * **Key attacks:** Brute force, dictionary attacks, and credential stuffing (replaying breached creds across reused passwords).
 * **Key defenses:** Long random passphrases, unique passwords via a **password manager**, and **MFA**.
 * **Takeaway:** Password reuse lets one breach cascade; unique credentials + MFA stop most opportunistic takeovers.
+
+## Day 3: Gone Phishing
+* **Focus:** Social engineering, phishing red flags, and email triage in Wareville Mail.
+* **Key steps:**
+  * Check the actual sender address (not just the display name) and compare domains letter-by-letter against `wareville.thm` (watch for lookalikes like `warevile.thm` or added words).
+  * Hover over links to inspect true destinations before clicking, and verify unexpected/urgent requests via a second trusted channel.
+  * Separate genuine urgent messages from lures relying on urgency, authority, or tempting offers (like the "December off" email).
+* **Takeaway:** Urgency alone doesn't prove malice—verify the real sender domain, link target, and context.
+
+## Day 4: /home Alone
+* **Focus:** Linux CLI basics, system recon, and auditing a forgotten test host (`ECTO1-WEB`).
+* **Key steps:**
+  * Orient and inspect system state with `pwd`, `ls`, `whoami`, `hostname`, `uptime -p`, `lsb_release -a`, `df -h /`, and `cat notes.txt`.
+  * Check active services via `systemctl status` / `systemctl status apache2` and inspect web content under `/var/www/` (including `ecto1/call-ecto1.sh`).
+* **Takeaway:** Forgotten/unpatched boxes act as shadow IT, and scripts or secrets left in web directories expose sensitive logic and data.
+
+## Day 5: Open House
+* **Focus:** OSINT discovery via exposed web paths and document metadata.
+* **Key steps:**
+  * Inspect `robots.txt` for disallowed paths and check unlinked directories such as `/archive/`.
+  * Download exposed documents (such as the report PDF) and extract metadata using `exiftool` (checking `Author` and other fields for attribution pivots).
+* **Takeaway:** Disallowed paths in `robots.txt` still reveal structure, and file metadata often leaks usernames or author details.

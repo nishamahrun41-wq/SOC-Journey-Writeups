@@ -45,3 +45,18 @@
   * Inspect `robots.txt` for disallowed paths and check unlinked directories such as `/archive/`.
   * Download exposed documents (such as the report PDF) and extract metadata using `exiftool` (checking `Author` and other fields for attribution pivots).
 * **Takeaway:** Disallowed paths in `robots.txt` still reveal structure, and file metadata often leaks usernames or author details.
+
+## Day 6: hLLM Alone
+* **Focus:** How Large Language Models (LLMs) work, hallucinations, and using AI agents for triage and security research.
+* **Key steps:**
+  * Understand **next-token prediction** and **transformer** context handling, and watch out for **hallucinations** (fluent output that sounds right but is wrong).
+  * Test general prompting with **ELF** ("one token at a time").
+  * Use **AIDE** to analyze the phishing email (catching typosquatting like `warevile.thm` and suspicious links like `https://tbfc-holiday-2026.thm/confirm`) and narrow down security guidance for **Wareville Harbour** and its lighthouse sensor (`DHT-058M`).
+* **Takeaway:** LLMs predict probable text rather than verifying facts—pair AI assistants with narrow follow-up prompts and manual verification.
+
+## Day 7: Home (Page) Alone
+* **Focus:** Web fundamentals (HTML, CSS, JavaScript), DNS resolution, and HTTP requests/responses behind fake pages.
+* **Key steps:**
+  * Inspect how **HTML** structures content, **CSS** styles layout/colors (such as `#fdf6e3`), and **JavaScript** adds behavior—and spot credential-harvesting forms asking for unexpected passwords.
+  * Trace a URL (`https://tbfc-holiday-2026.thm/confirm`) through **DNS** lookup (`10.10.87.42`) and inspect **HTTP** requests/responses (`GET` vs. `POST`, headers like `User-Agent: Mozilla/5.0`, and status codes like `200` vs. `404`).
+* **Takeaway:** HTTPS encrypts the transport channel, not the trustworthiness of the destination—always check what a form actually submits and where it goes.

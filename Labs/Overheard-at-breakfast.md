@@ -31,9 +31,5 @@
 ## Section Code Examples
 
 ```bash
-# 1. Generate MD5 hash from target email
-echo -n "lambobytelotushotel@gmail.com" | md5sum
-
-# 2. Decode the Base64 encoded flag string
-echo "VEhNe1MzY3JlVF9QcjBmaWwzX0g0c19iMzNuX0lkZW50MWZpM2R9" | base64 -d
-# Flag Output
+echo -n "<target-email>" | md5sum
+echo "<encoded-string>" | base64 -d

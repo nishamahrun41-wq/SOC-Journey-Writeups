@@ -18,7 +18,7 @@
 - *MD5 Hashing & Base64 Decoding:* Decoding encoded data strings using standard Linux CLI tools.
 
 ## 3. Investigation Logic & Solution Steps
-1. **Analyze Transcript:** Extracted the target email address leaked in the breakfast conversation: `lambobytelotushotel@gmail.com`.
+1. **Analyze Transcript:** Extracted the target email address leaked in the breakfast conversation.
 2. **Generate Target Identifier:** Used Linux `md5sum` to hash the target email address.
 3. **Decode Flag:** Decoded the base64 string found during the investigation to reveal the final flag.
 

@@ -7,8 +7,6 @@
 - **Difficulty:** Easy
 - **Room Link:** [Overheard at Breakfast](https://tryhackme.com/room/hh-overheardatbreakfast-6f01793c)
 
----
-
 ## 1. Objective & Scenario
 - *Scenario:* Two strangers had a conversation at a breakfast spot and accidentally leaked private details online.
 - *Goal:* Use Open Source Intelligence (OSINT) to find their target email/profile and decode the hidden flag.
@@ -26,10 +24,9 @@
 - *OPSEC Awareness:* Never leak personal email addresses or handles in public physical spaces or social bios.
 - *Decoding Basics:* Standard encoding formats like Base64 and MD5 hashes are commonly used in CTFs to conceal flags.
 
----
-
 ## Section Code Examples
 
 ```bash
 echo -n "<target-email>" | md5sum
 echo "<encoded-string>" | base64 -d
+

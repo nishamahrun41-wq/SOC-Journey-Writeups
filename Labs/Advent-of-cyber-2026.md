@@ -32,7 +32,7 @@
   * Separate genuine urgent messages from lures relying on urgency, authority, or tempting offers (like the "December off" email).
 * **Takeaway:** Urgency alone doesn't prove malice—verify the real sender domain, link target, and context.
 
-## Day 4: /home Alone
+## Day 4: Home Alone
 * **Focus:** Linux CLI basics, system recon, and auditing a forgotten test host (`ECTO1-WEB`).
 * **Key steps:**
   * Orient and inspect system state with `pwd`, `ls`, `whoami`, `hostname`, `uptime -p`, `lsb_release -a`, `df -h /`, and `cat notes.txt`.
@@ -60,3 +60,31 @@
   * Inspect how **HTML** structures content, **CSS** styles layout/colors (such as `#fdf6e3`), and **JavaScript** adds behavior—and spot credential-harvesting forms asking for unexpected passwords.
   * Trace a URL (`https://tbfc-holiday-2026.thm/confirm`) through **DNS** lookup (`10.10.87.42`) and inspect **HTTP** requests/responses (`GET` vs. `POST`, headers like `User-Agent: Mozilla/5.0`, and status codes like `200` vs. `404`).
 * **Takeaway:** HTTPS encrypts the transport channel, not the trustworthiness of the destination—always check what a form actually submits and where it goes.
+
+## Day 8: Behind Every Door
+* **Focus:** Web directory brute-forcing and exposed configuration files.
+* **Key steps:**
+  * Run **Gobuster** with a wordlist against the target web app to discover unlinked paths and interpret HTTP status codes (`200` open, `301` redirect, `403` forbidden).
+  * Locate leaked files (such as `.env`) to recover credentials for hidden login/admin panels.
+* **Takeaway:** Obscurity isn't security—enforce proper authentication and keep secrets/config files out of public web roots.
+
+## Day 9: One Number Is All It Takes
+* **Focus:** Broken access control and Insecure Direct Object References (IDOR).
+* **Key steps:**
+  * Inspect URL parameters or object identifiers used to fetch records.
+  * Test whether modifying an ID exposes another user's account or private data without authorization checks.
+* **Takeaway:** Validate session ownership server-side on every request—never trust client-supplied IDs alone.
+
+## Day 10: Let Myself In
+* **Focus:** SQL Injection (SQLi) authentication bypass and secure queries.
+* **Key steps:**
+  * Identify unsanitized input in login/database queries that alters SQL logic to bypass authentication.
+  * Remediate with **parameterized queries / prepared statements**, input validation, and least-privilege DB accounts.
+* **Takeaway:** Separate SQL structure from untrusted user input so payloads cannot execute as commands.
+
+## Day 11: Say the Magic Words
+* **Focus:** Direct and indirect prompt injection against LLM chatbots.
+* **Key steps:**
+  * Probe normal behavior and refusals on **WarevilleBot**, then test how authoritative/administrative framing can override system constraints.
+  * Note indirect prompt injection risks when untrusted external text enters the context window.
+* **Takeaway:** System prompts aren't hard security boundaries—pair strict access controls with output filtering and tool isolation.

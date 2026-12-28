@@ -88,3 +88,32 @@
   * Probe normal behavior and refusals on **WarevilleBot**, then test how authoritative/administrative framing can override system constraints.
   * Note indirect prompt injection risks when untrusted external text enters the context window.
 * **Takeaway:** System prompts aren't hard security boundaries—pair strict access controls with output filtering and tool isolation.
+
+## Day 12: Last Cookie Standing
+* **Focus:** Continuation of the Wareville incident response arc (check the official room card for the exact module title).
+* **Key steps:**
+  * Review room objectives, inspect the provided telemetry/artifacts, and document containment actions without altering evidence.
+* **Takeaway:** Keep notes structured so later days build cleanly on earlier timelines.
+
+## Day 13: Neighbourhood Watch
+* **Focus:** SIEM fundamentals—turning raw events into actionable alerts and clean SOC hand-offs.
+* **Key steps:**
+  * Correlate events across sources to separate normal noise from suspicious activity.
+  * Prioritize alerts by severity and context before escalating.
+  * Record clear hand-off notes (scope, indicators, affected hosts, next checks).
+* **Takeaway:** Good triage is as much about signal-to-noise and documentation as detection rules.
+
+## Day 14: The Pickpocket
+* **Focus:** Info-stealer malware, browser credential exposure, and vault defenses.
+* **Key steps:**
+  * Inspect quarantined/simulated stealer tooling in a safe lab context without executing untrusted binaries in production.
+  * Understand why locally saved browser passwords remain exposed to code running in the same user context (key material is accessible on-host for autofill).
+  * Contrast browser storage with a dedicated encrypted password manager vault protected by a master secret not stored on the machine, plus MFA.
+* **Takeaway:** Avoid cracked/untrusted installers, prefer dedicated password vaults over browser autofill for sensitive accounts, and enforce MFA.
+
+## Day 15: Who Turned Out the Lights?
+* **Focus:** Network forensics and packet analysis (Wireshark) during a blackout investigation.
+* **Key steps:**
+  * Filter capture traffic to isolate anomalous sessions, protocols, or control actions.
+  * Pivot across timestamps and endpoints to reconstruct who/what triggered the outage.
+* **Takeaway:** Packet captures verify what actually crossed the wire when host logs are incomplete or contested.tested.

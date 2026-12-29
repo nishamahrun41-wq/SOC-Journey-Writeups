@@ -117,3 +117,34 @@
   * Filter capture traffic to isolate anomalous sessions, protocols, or control actions.
   * Pivot across timestamps and endpoints to reconstruct who/what triggered the outage.
 * **Takeaway:** Packet captures verify what actually crossed the wire when host logs are incomplete or contested.tested.
+
+## Day 16: Footprints in the Snow
+* **Focus:** SSH authentication and investigating brute-force attacks in Linux authentication logs.
+* **Key steps:**
+  * Audit user identity and group membership (such as `id` and log-reading permissions) before inspecting auth records.
+  * Filter authentication logs to separate failed attempts from successful logins and identify the attacking source IP.
+  * Cross-reference targeted usernames against real system accounts and establish when initial compromise occurred.
+* **Takeaway:** Built-in terminal log triage plus key-based SSH authentication and strong access controls quickly expose credential-guessing campaigns.
+
+## Day 17: Unwrap the Evidence
+* **Focus:** Digital forensics on an extensionless/damaged artifact containing embedded data and metadata.
+* **Key steps:**
+  * Work on a copy of the evidence file and inspect headers/bytes (`file`, `xxd`, `hexedit`) to restore damaged signatures.
+  * Extract metadata (`exiftool`) and scan for embedded archives or hidden notes (`binwalk`, `strings`, `unzip`).
+  * Document C2 indicators and lockout context from the recovered note without altering original artifacts.
+* **Takeaway:** Parser warnings and embedded-file checks often uncover the real payload behind an innocent-looking image or dump.
+
+## Day 18: Homemade
+* **Focus:** Investigating Living-off-the-Land (LotL) activity and abuse of native binaries.
+* **Key steps:**
+  * Review command-line and process context to spot legitimate system utilities used for staging, discovery, or execution.
+  * Correlate execution chains with parent processes and user context rather than relying on file hashes alone.
+* **Takeaway:** LotL techniques blend into normal admin tooling—behavioral baselines and telemetry context are essential for detection.
+
+## Day 19: Battle Plan
+* **Focus:** Authorized security testing discipline—scope, written permission, stop conditions, and safe proof.
+* **Key steps:**
+  * Verify the signed brief (goal, in-scope vs. out-of-scope assets, permitted routes, and stop conditions) before acting.
+  * Keep tests strictly bounded to approved targets and reversible proof windows, restoring state afterward.
+  * Report only what evidence supports and refuse out-of-scope pivots even when opportunities appear.
+* **Takeaway:** Authorization, scope adherence, and safe remediation separate ethical testing from unauthorized intrusion.

@@ -10,5 +10,5 @@ Documenting my path to becoming an L1 SOC analyst. Everything here is written in
 Only things I have actually practised: Windows Event Viewer (event IDs 4720, 4624), phishing email triage, Linux command line, metadata extraction with exiftool.
 
 ## Currently working on
-- Finishing the Advent of Cyber write-ups
-- Learning email header analysis for a phishing investigation project
+- Learning email header analysis for a phishing investigation project.
+- Networking Basics (From : Cisco Networking Academy).
